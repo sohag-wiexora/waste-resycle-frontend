@@ -1,0 +1,257 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Brand palette (exact tokens from the LOOPWISE design brief) */
+  --color-forest: var(--forest);
+  --color-limestone: var(--limestone);
+  --color-lime: var(--lime);
+  --color-carbon: var(--carbon);
+  --color-muted-strong: var(--muted-strong);
+
+  /* Semantic status palette (text + soft background pairs, AA/AAA contrast) */
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-error: var(--error);
+  --color-error-soft: var(--error-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  /* shadcn/ui design-token bridge */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.75);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* LOOPWISE brand tokens */
+  --forest: #163b32;
+  --limestone: #f2f0e7;
+  --lime: #c7e36b;
+  --carbon: #202a26;
+  --white: #ffffff;
+  --muted: #758078;
+  --border: #e2e7e1;
+  /* Secondary body text on limestone/white: darkened for WCAG AA (>= 4.5:1) */
+  --muted-strong: #56615a;
+
+  /* Semantic colours */
+  --success: #1c6b45;
+  --success-soft: #e2f2e8;
+  --warning: #8a5200;
+  --warning-soft: #fbf0d9;
+  --error: #a5211a;
+  --error-soft: #fbe7e5;
+  --info: #1d5682;
+  --info-soft: #e4eff8;
+
+  /* shadcn/ui tokens mapped to LOOPWISE colours */
+  --background: var(--limestone);
+  --foreground: var(--carbon);
+  --card: var(--white);
+  --card-foreground: var(--carbon);
+  --popover: var(--white);
+  --popover-foreground: var(--carbon);
+  --primary: var(--forest);
+  --primary-foreground: var(--white);
+  --secondary: #e7e9df;
+  --secondary-foreground: var(--forest);
+  --muted: #e9e8df;
+  --muted-foreground: var(--muted-strong);
+  --accent: #e9f1d2;
+  --accent-foreground: var(--forest);
+  --destructive: var(--error);
+  --input: #7c8880;
+  --ring: var(--forest);
+
+  /* Chart palette: distinguishable and >= 3:1 against white */
+  --chart-1: #163b32;
+  --chart-2: #2f6f5e;
+  --chart-3: #6fa08c;
+  --chart-4: #a8772a;
+  --chart-5: #a8543f;
+
+  --radius: 0.75rem;
+
+  --sidebar: var(--forest);
+  --sidebar-foreground: #f2f0e7;
+  --sidebar-primary: var(--lime);
+  --sidebar-primary-foreground: var(--forest);
+  --sidebar-accent: rgba(255, 255, 255, 0.09);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.14);
+  --sidebar-ring: var(--lime);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-heading tracking-tight;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--lime);
+    color: var(--forest);
+  }
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .container-wide {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  /* Strong, visible keyboard focus that works on light and dark surfaces */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+  .focus-ring-inverse {
+    @apply focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-forest;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.18em];
+  }
+  .bg-grid-forest {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .animate-header-in {
+    animation: lw-header-in 0.35s ease-out both;
+  }
+  .animate-fade-up {
+    animation: lw-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade-in {
+    animation: lw-fade-in 0.45s ease-out both;
+  }
+  .animate-delay-1 {
+    animation-delay: 70ms;
+  }
+  .animate-delay-2 {
+    animation-delay: 140ms;
+  }
+  .animate-delay-3 {
+    animation-delay: 210ms;
+  }
+  .animate-delay-4 {
+    animation-delay: 280ms;
+  }
+  .animate-delay-5 {
+    animation-delay: 350ms;
+  }
+}
+
+@keyframes lw-header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lw-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lw-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
