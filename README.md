@@ -36,7 +36,7 @@ Highlights:
 
 - **No fake data:** categories, areas, prices, fees, statistics, notifications and requests are always rendered from API responses. There are no mock credentials, demo bypasses or hardcoded catalogues.
 - **Exact domain model:** three roles only (`ADMIN`, `OPERATOR`, `CUSTOMER`); distinct request, payment, recycling and active status constants; time slots `Morning (08:00 - 12:00)`, `Afternoon (12:00 - 16:00)`, `Evening (16:00 - 20:00)`; money in integer poisha, weights in integer grams — no browser fee arithmetic (the 4-step pickup wizard shows unit prices and estimated weights; the server computes `estimatedFee` on submit and `finalFee` at collection).
-- **Public site & chrome:** full-bleed cinematic hero (local bins photography with forest gradient overlay, live journey card) with "Request Waste Pickup" + "Explore Services", live categories with "Learn More", Why Choose Us, a 5-step How It Works, Recycling Awareness, live active service areas; header with auth-aware Dashboard button + profile dropdown (Dashboard, Profile, Notifications, Logout) and mobile sheet; footer with contact email **and phone**, social links (latest X logo, Facebook, Instagram), live waste-category links, Privacy Policy, Terms and copyright.
+- **Public site & chrome:** full-bleed photographic hero (`/images/hero-green-waste-truck-v2.jpg` — a red side-loading waste truck with uniformed worker and wheelie bins on a sunny residential street) with a light forest gradient scrim concentrated on the left text column so the photo stays bright and clear, a compact dark-glass "The LOOPWISE journey" 4-step strip under the CTAs, and "Request Waste Pickup" + "Explore Services"; live categories with "Learn More", Why Choose Us, a 5-step How It Works, Recycling Awareness, live active service areas; header with auth-aware Dashboard button + profile dropdown (Dashboard, Profile, Notifications, Logout) and mobile sheet; footer with contact email **and phone**, social links (latest X logo, Facebook, Instagram), live waste-category links, Privacy Policy, Terms and copyright.
 - **Server-verified payments:** `/payment/success|failed|cancelled` re-fetch the request and payment records; success is shown only when the backend reports `PAID`.
 - **Operator workflow forms:** schedule, collection (exact grams, optional proof upload) and recycling (recyclable + non-recyclable must equal collected weight; processed records locked).
 - **Admin management:** categories (with required image upload), areas, operators (temporary-password onboarding), request actions gated by backend transition rules.
@@ -141,7 +141,7 @@ src/
 │  ├─ env.ts format.ts status.ts validation.ts nav.ts utils.ts
 ├─ types/api.ts
 └─ test/               setup, MSW server/handlers, fixtures, utils, 15 test suites
-public/images/         6 local brand photographs (no unverified remote images)
+public/images/         8 local image assets (6 in active use; 2 reserved/superseded hero photos)
 docs/                  Audit, architecture, API, test and traceability documents
 ```
 
@@ -167,7 +167,7 @@ npm.cmd run test
 npm.cmd run build
 ```
 
-Latest local gate results (2026‑12‑20): typecheck PASS, lint PASS (0 errors, 4 React Compiler warnings from React Hook Form `watch()`), tests PASS 15 files / 108 tests, build PASS (37 pre-rendered entries; 3 dynamic detail routes use Partial Prerender).
+Latest local gate results (2026‑12‑21): typecheck PASS, lint PASS (0 errors, 4 React Compiler warnings from React Hook Form `watch()`), tests PASS 15 files / 108 tests, build PASS (37 pre-rendered entries; 3 dynamic detail routes use Partial Prerender). Headless Chrome CDP hero verification at 1440 / 768 / 390 / 320 px: 0 horizontal overflow, hero image loaded (`hero-green-waste-truck-v2.jpg`), white `h1` readable over the lighter left-side scrim, desktop and mobile screenshots reviewed.
 
 ---
 
@@ -200,9 +200,9 @@ Latest local gate results (2026‑12‑20): typecheck PASS, lint PASS (0 errors,
 | TypeScript, ESLint, Vitest (15 files / 108 tests), Next production build | **PASS** |
 | Frontend implementation against documented backend contract | **PASS** (tests mock the API; code reviewed against backend source; real XHR progress path covered by mocked XHR tests) |
 | Admin Categories image-upload workflow (frontend) | **PASS** — `POST /api/uploads` multipart `file` + `purpose=CATEGORY_IMAGE` with Bearer auth, XHR progress/validation/success/failure UI, paired `imageUrl` + `imagePublicId` PATCH, cache invalidation, `RemoteImage` fallback; one real Cloudinary upload for Plastic verified live earlier |
-| Live end-to-end flows with running backend | **PARTIAL** — earlier live admin login, real Plastic Cloudinary upload (displayed in admin/homepage/`/waste-categories`) and one live Gemini reply succeeded; later MongoDB Atlas outage blocked final full-role and 5-category live checks |
+| Live end-to-end flows with running backend | **PARTIAL** — earlier live admin login, real Plastic Cloudinary upload (displayed in admin/homepage/`/waste-categories`) and one live Gemini reply succeeded; later backend/MongoDB Atlas outage blocked final full-role and 5-category live checks. Latest live `GET /api/categories` check succeeded and confirmed the seeded data below |
 | Google OAuth, SSLCommerz payments, full live Gemini coverage | **BLOCKED** on provider credentials (one live Gemini reply observed earlier) |
-| Remaining 4 seeded category images (E-Waste, Glass, Metal, Paper) | **BLOCKED** by backend/DB outage — backend stores `placehold.co` URLs + seed publicIds (data issue, not frontend; no Cloudinary data fabricated). Upload a real image via Admin Categories for each once DB is reachable |
+| Remaining 4 seeded category images (E-Waste, Glass, Metal, Paper) | **BLOCKED by backend seed data, not a frontend defect** — live `GET /api/categories` returns `https://placehold.co/600x400/png?text=<Name>` for these four categories plus seed `imagePublicId` values; only Plastic has a real Cloudinary URL. Frontend renders the backend-returned `imageUrl` and shows `RemoteImage` branded fallback if loading fails. Upload a real image via Admin Categories (`POST /api/uploads` purpose `CATEGORY_IMAGE` → paired `imageUrl` + `imagePublicId` PATCH) for each category; no Cloudinary data is fabricated |
 | Headless Chrome CDP responsive/a11y checks (public/auth routes, 320–1440 px) | **PASS** — 8 routes × 4 viewports, 0 horizontal overflow, 0 images without alt, 0 unnamed icon buttons/links, 1 visible `h1` |
 | Playwright E2E, authenticated-route browser sweep, manual keyboard/SR/contrast audit | **BLOCKED** (Playwright not installed; backend/DB outage; manual audit outstanding) |
 | Admin request-action component tests & broader axe coverage | **PARTIAL** (implemented; tests outstanding — see `FINAL_FRONTEND_AUDIT.md` §6) |
@@ -217,6 +217,7 @@ Latest local gate results (2026‑12‑20): typecheck PASS, lint PASS (0 errors,
 
 ## Notes on the repository
 
-- The working directory is not a Git repository (no commits were made).
-- The backend repository `C:\Projects\waste-resycle-server` was **not modified**; its docs and source were used read-only as the contract authority. Its database still contains four seeded placeholder category images (`placehold.co` URLs with seed `imagePublicId` values). The frontend displays a branded fallback for those failing remote images and never fabricates Cloudinary URLs/publicIds; replace them by uploading real images through Admin Categories.
+- No commits or push were made in this work.
+- The backend repository `C:\Projects\waste-resycle-server` was **not modified**; its docs and source were used read-only as the contract authority. Its database still contains four seeded placeholder category images (`https://placehold.co/600x400/png?text=…` URLs with seed `imagePublicId` values), confirmed by a live `GET /api/categories` response; only Plastic has a real Cloudinary image. The frontend renders backend-returned URLs (the grey "E-Waste / Glass / Metal" cards are those placeholder images, not a frontend rendering bug) and shows a branded `RemoteImage` fallback when a remote image fails to load. Replace them by uploading real images through Admin Categories; the frontend never fabricates Cloudinary URLs/publicIds.
+- Hero photo cache note: the current hero asset is `public/images/hero-green-waste-truck-v2.jpg` (referenced by `src/app/(public)/page.tsx` and OpenGraph metadata in `src/app/layout.tsx`). The `-v2` filename is intentional cache-busting because the photo at `public/images/hero-green-waste-truck.jpg` was replaced in place and browsers/Next Image optimizer kept serving the old cached image under the original URL. The original `hero-green-waste-truck.jpg` and `hero-collection-bins.jpg` are reserved/unused assets.
 - `next dev` may re-add the `AGENTS.md` Next.js note block and emit upgrade reminders — that is expected harness behavior, not part of the app.
