@@ -104,7 +104,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative isolate flex min-h-[38rem] items-center overflow-hidden bg-forest text-limestone lg:min-h-[44rem]">
         <Image
-          src="/images/hero-green-waste-truck.jpg"
+          src="/images/hero-green-waste-truck-v2.jpg"
           alt=""
           fill
           loading="eager"
@@ -114,14 +114,14 @@ export default function HomePage() {
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest/95 via-forest/85 to-forest/70 lg:from-forest/95 lg:via-forest/75 lg:to-forest/5"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest/90 via-forest/78 to-forest/60 lg:inset-y-0 lg:left-0 lg:right-auto lg:w-[60%] lg:from-forest/90 lg:via-forest/65 lg:via-[70%] lg:to-transparent"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest/80 via-transparent to-forest/30"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest/45 via-transparent to-forest/10"
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute inset-0 bg-grid-forest opacity-25" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-grid-forest opacity-10" aria-hidden="true" />
         <div className="pointer-events-none absolute -left-32 top-1/3 size-[28rem] rounded-full bg-lime/10 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-lime/50 to-transparent" aria-hidden="true" />
         <div className="container-wide relative w-full py-16 sm:py-20 lg:py-24">

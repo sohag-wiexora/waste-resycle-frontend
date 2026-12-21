@@ -163,7 +163,8 @@ All static imagery lives in `public/images/`; there are no unverified remote ima
 
 | File | Subject | Rendered by |
 | --- | --- | --- |
-| `hero-green-waste-truck.jpg` | Lime-green side-loading waste collection truck with uniformed worker and green bin on a sunny modern city street | Home hero full-bleed background (`page.tsx`, `loading="eager"` + forest gradient overlay, journey card) and OpenGraph image (`app/layout.tsx` metadata) |
+| `hero-green-waste-truck-v2.jpg` | Red side-loading waste collection truck with uniformed worker and wheelie bins on a sunny residential street | Home hero full-bleed background (`page.tsx`, `loading="eager"` + forest gradient overlay, journey card) and OpenGraph image (`app/layout.tsx` metadata) |
+| `hero-green-waste-truck.jpg` | Previous hero asset (superseded, kept as source) | Unused reserved local asset |
 | `hero-collection-bins.jpg` | Row of colour-coded wheelie bins | Reserved local editorial asset |
 | `sorted-waste-bins.jpg` | Sorted waste in bins | Home process/feature cards and Recycling Awareness section |
 | `seedling-in-hands.jpg` | Hands holding a seedling | Home recycling outcome and Recycling Awareness cards |

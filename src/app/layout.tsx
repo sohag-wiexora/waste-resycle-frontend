@@ -41,10 +41,10 @@ export const metadata: Metadata = {
       "Request a pickup, track collection, pay securely and follow your waste to recycling — all in one place.",
     images: [
       {
-        url: "/images/hero-green-waste-truck.jpg",
+        url: "/images/hero-green-waste-truck-v2.jpg",
         width: 1600,
-        height: 900,
-        alt: "A lime-green waste collection truck and uniformed worker with a green bin on a sunny modern city street",
+        height: 1067,
+        alt: "A red waste collection truck and uniformed worker with wheelie bins on a sunny residential street",
       },
     ],
   },

@@ -81,7 +81,7 @@
 
 ### 1.5 Public polish
 - **`src/app/(public)/page.tsx`**
-  - Cinematic hero using local `hero-green-waste-truck.jpg`, journey card, trust points; cleaned
+  - Cinematic hero using local `hero-green-waste-truck-v2.jpg`, journey card, trust points; cleaned
     section rhythm (`How it works`, live `FeaturedCategories`, Why LOOPWISE image cards, recycling
     awareness/coverage/CTA). Uses only local images in `public/images/`.
 - **`src/lib/animation.ts`**

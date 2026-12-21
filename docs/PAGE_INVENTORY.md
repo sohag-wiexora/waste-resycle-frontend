@@ -18,7 +18,7 @@ the backend enforces authorization on every API call.
 
 | File | Role |
 | --- | --- |
-| `src/app/layout.tsx` | Root layout: `lang="en"`, metadata (title template `%s · LOOPWISE`, description, OpenGraph/Twitter using `/images/hero-green-waste-truck.jpg`), fonts (DM Sans, Plus Jakarta Sans, IBM Plex Mono), skip link `Skip to main content` → `#main-content`, `Providers` (QueryClient, `AuthProvider`, TooltipProvider, Toaster) |
+| `src/app/layout.tsx` | Root layout: `lang="en"`, metadata (title template `%s · LOOPWISE`, description, OpenGraph/Twitter using `/images/hero-green-waste-truck-v2.jpg`), fonts (DM Sans, Plus Jakarta Sans, IBM Plex Mono), skip link `Skip to main content` → `#main-content`, `Providers` (QueryClient, `AuthProvider`, TooltipProvider, Toaster) |
 | `src/app/error.tsx` | Root error boundary (client): branded failure UI with retry (`reset`) and home link |
 | `src/app/not-found.tsx` | Branded 404 page with navigation home / dashboard |
 | `src/app/(public)/layout.tsx` | `SiteHeader` + `<main id="main-content">` + `SiteFooter` |
