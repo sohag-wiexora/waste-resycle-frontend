@@ -39,7 +39,14 @@ export const metadata: Metadata = {
     title: "LOOPWISE — Doorstep waste collection & recycling",
     description:
       "Request a pickup, track collection, pay securely and follow your waste to recycling — all in one place.",
-    images: [{ url: "/images/hero-collection-bins.jpg", width: 1600, height: 1067, alt: "Four colourful wheelie bins lined up for sorted waste collection" }],
+    images: [
+      {
+        url: "/images/hero-green-waste-truck.jpg",
+        width: 1600,
+        height: 900,
+        alt: "A lime-green waste collection truck and uniformed worker with a green bin on a sunny modern city street",
+      },
+    ],
   },
 };
 

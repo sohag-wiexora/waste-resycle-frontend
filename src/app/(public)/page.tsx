@@ -102,13 +102,30 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-forest text-limestone">
-        <div className="absolute inset-0 bg-grid-forest opacity-60" aria-hidden="true" />
-        <div className="absolute -left-32 top-1/3 size-[28rem] rounded-full bg-lime/10 blur-3xl" aria-hidden="true" />
-        <div className="absolute -right-24 -top-24 size-[30rem] rounded-full bg-[#2a6b5b]/40 blur-3xl" aria-hidden="true" />
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-lime/40 to-transparent" aria-hidden="true" />
-        <div className="container-wide relative grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12 lg:py-28">
-          <div className="animate-fade-up">
+      <section className="relative isolate flex min-h-[38rem] items-center overflow-hidden bg-forest text-limestone lg:min-h-[44rem]">
+        <Image
+          src="/images/hero-green-waste-truck.jpg"
+          alt=""
+          fill
+          loading="eager"
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover object-[60%_center]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest/95 via-forest/85 to-forest/70 lg:from-forest/95 lg:via-forest/75 lg:to-forest/5"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest/80 via-transparent to-forest/30"
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-grid-forest opacity-25" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-32 top-1/3 size-[28rem] rounded-full bg-lime/10 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-lime/50 to-transparent" aria-hidden="true" />
+        <div className="container-wide relative w-full py-16 sm:py-20 lg:py-24">
+          <div className="max-w-2xl animate-fade-up">
             <p className="eyebrow mb-5 inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3.5 py-1.5 text-lime">
               <span className="relative flex size-1.5" aria-hidden="true">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime/70 motion-reduce:hidden" />
@@ -154,7 +171,27 @@ export default function HomePage() {
                 </Link>
               </Button>
             </div>
-            <ul className="mt-10 flex max-w-xl flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-sm text-limestone/85">
+            <div className="mt-8 max-w-xl rounded-2xl border border-white/15 bg-forest/75 p-4 backdrop-blur-md sm:p-5">
+              <div className="flex items-center justify-between gap-4">
+                <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-limestone/75">
+                  <Recycle className="size-3.5 text-lime" aria-hidden="true" />
+                  The LOOPWISE journey
+                </p>
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime">4 steps</span>
+              </div>
+              <ol className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-2.5 sm:grid-cols-4">
+                {HERO_STEPS.map((step, index) => (
+                  <li key={step.label} className="flex items-center gap-2.5">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-lime font-mono text-[11px] font-semibold text-forest">
+                      {index + 1}
+                    </span>
+                    <span className="text-xs font-semibold leading-tight text-limestone">{step.label}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <ul className="mt-7 flex max-w-xl flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-5 text-sm text-limestone/85">
               {HERO_TRUST.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -167,47 +204,6 @@ export default function HomePage() {
                 );
               })}
             </ul>
-          </div>
-
-          <div className="relative animate-fade-up animate-delay-2">
-            <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-lime/20 via-transparent to-white/5 blur-2xl" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-[#102d26] shadow-[0_40px_90px_-35px_rgba(0,0,0,0.65)]">
-              <div className="relative aspect-[4/3] w-full">
-                <Image
-                  src="/images/hero-collection-bins.jpg"
-                  alt="Four colourful wheelie bins — yellow, blue, red and green — lined up against a wall"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                  className="object-cover"
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#102d26] via-[#102d26]/10 to-transparent"
-                  aria-hidden="true"
-                />
-                <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-forest/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-limestone backdrop-blur sm:left-5 sm:top-5">
-                  <Recycle className="size-3 text-lime" aria-hidden="true" />
-                  Sort · Collect · Recycle
-                </span>
-              </div>
-              <div className="relative -mt-10 mx-4 mb-4 rounded-2xl border border-border bg-white p-4 text-carbon shadow-xl sm:mx-6 sm:mb-6 sm:p-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  The LOOPWISE journey
-                </p>
-                <ol className="mt-3 grid grid-cols-4 gap-2 text-center">
-                  {HERO_STEPS.map((step, index) => (
-                    <li key={step.label} className="relative">
-                      <span className="mx-auto flex size-7 items-center justify-center rounded-lg bg-forest font-mono text-[11px] font-semibold text-lime">
-                        {index + 1}
-                      </span>
-                      <span className="mt-1.5 block text-[11px] font-semibold leading-tight text-forest sm:text-xs">
-                        {step.label}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
           </div>
         </div>
       </section>
